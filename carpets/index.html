@@ -28,7 +28,7 @@
     const opened = new Map();   // picture name: its decrypted address in this browser
 
     async function unlock(file) {
-      const answer = await fetch(file);
+      const answer = await fetch(file, { cache: 'no-cache' });   // never a text or picture from before the last upload
       if (!answer.ok) throw new Error('missing');
       const data = new Uint8Array(await answer.arrayBuffer());
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.subarray(0, 12) }, key, data.subarray(12));
